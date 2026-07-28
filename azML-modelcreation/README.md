@@ -1,4 +1,4 @@
-# Demostration: Creating a Machine Learning Model
+# Demonstration: Creating a Machine Learning Model
 
 Costa Rica
 
