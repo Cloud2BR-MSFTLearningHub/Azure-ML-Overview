@@ -1,25 +1,16 @@
 # Azure Machine Learning - Overview 
 
-Costa Rica
-
-[![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/)
-[Cloud2BR OSS - Learning Hub](https://github.com/Cloud2BR-MSFTLearningHub)
-
-Last updated: 2025-07-16
-
-------------------------------------------
-
 > Topics:
 
-- [Azure Machine Learning - Overview](./README.md)
-- Terraform [Demonstration: Deploying Azure Resources for a Data Platform (Microsoft Fabric)](./infrastructure/msFabric/)
-- Terraform [Demonstration: Deploying Azure Resources for an ML Platform](./infrastructure/azMachineLearning/)
-- [Demostration: How to integrate AI in Microsoft Fabric](./msFabric-AI_integration/)
-- [Demostration: Creating a Machine Learning Model](./azML-modelcreation/) - in progress
+- [Azure Machine Learning - Overview](index.md)
+- Terraform [Demonstration: Deploying Azure Resources for a Data Platform (Microsoft Fabric)](learning-paths/fabric-infrastructure.md)
+- Terraform [Demonstration: Deploying Azure Resources for an ML Platform](learning-paths/azure-ml-infrastructure.md)
+- [Demostration: How to integrate AI in Microsoft Fabric](learning-paths/fabric-ai.md)
+- [Demostration: Creating a Machine Learning Model](learning-paths/create-model.md)
 
 > Azure Machine Learning (PaaS) is a cloud-based platform from Microsoft designed to help `data scientists and machine learning engineers build, train, deploy, and manage machine learning models at scale`. It supports the `entire machine learning lifecycle, from data preparation and experimentation to deployment and monitoring.` It provides powerful tools for `both code-first and low-code users`, including Jupyter notebooks, drag-and-drop interfaces, and automated machine learning (AutoML). `Azure ML integrates seamlessly with other Azure services and supports popular frameworks like TensorFlow, PyTorch, and Scikit-learn.`
 
-<details>
+<details markdown="1">
 <summary><b>List of References </b> (Click to expand)</summary>
 
 - [Azure Machine Learning pricing](https://azure.microsoft.com/en-us/pricing/details/machine-learning/?msockid=38ec3806873362243e122ce086486339)
@@ -32,7 +23,7 @@ Last updated: 2025-07-16
 
 </details>
 
-<details>
+<details markdown="1">
 <summary><b>Table of Content </b> (Click to expand)</summary>
 
 - [Workspace](#workspace)
@@ -44,7 +35,7 @@ Last updated: 2025-07-16
 
 <img src="https://github.com/user-attachments/assets/dcfd2631-ed20-473c-8174-eb88387f76b8" alt="Centered Image" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
 
-| Feature / Platform       | Azure Machine Learning                                  | [Microsoft Fabric](./msFabric-AI_integration)                                         | Azure AI Foundry                                         |
+| Feature / Platform       | Azure Machine Learning                                  | [Microsoft Fabric](learning-paths/fabric-ai.md)                                         | Azure AI Foundry                                         |
 |--------------------------|----------------------------------------------------------|-----------------------------------------------------------|-----------------------------------------------------------|
 | **Purpose**              | End-to-end ML lifecycle management and MLOps             | Unified data analytics and business intelligence platform | Unified platform for building and deploying AI solutions  |
 | **Model Deployment**     | Supports real-time and batch deployment via AKS, ACI     | Limited ML deployment; integrates with Azure ML           | Deploys models as APIs or services within projects        |
@@ -76,28 +67,28 @@ Last updated: 2025-07-16
 
 ## Authoring
 
-<details>
+<details markdown="1">
   <summary>Notebooks</summary>
 
   > Azure ML provides integrated Jupyter notebooks that run on managed compute instances (CPU or GPU). These notebooks support Python and R, and come pre-installed with popular ML libraries like TensorFlow, PyTorch, Scikit-learn, and pandas. Users can access data from registered datasets, run experiments, and track metrics directly from the notebook using the Azure ML SDK. Notebooks can also be version-controlled and scheduled as part of pipelines.
 
 </details>
 
-<details>
+<details markdown="1">
   <summary>Automated ML</summary>
 
   > Automated ML (AutoML) enables users to train models for classification, regression, and time-series forecasting without writing code. It performs algorithm selection, hyperparameter tuning, and model ensembling. Users can configure training constraints such as timeouts, primary metrics, and validation strategies. AutoML runs are tracked as experiments, and the best model can be registered and deployed directly from the UI or SDK.
 
 </details>
 
-<details>
+<details markdown="1">
   <summary>Designer</summary>
 
   > The Designer is a visual interface for building machine learning pipelines using a drag-and-drop canvas. It supports data ingestion, transformation, model training, evaluation, and deployment. Each component in the pipeline is backed by a module (e.g., data split, normalization, logistic regression). Pipelines can be published as REST endpoints and reused in production workflows. Designer supports both built-in modules and custom Python scripts.
 
 </details>
 
-<details>
+<details markdown="1">
   <summary>Prompt Flow</summary>
 
   > Prompt Flow is a development tool for building and managing prompt-based workflows for large language models (LLMs). It allows chaining of prompts, tools (e.g., Python functions, APIs), and control logic into structured flows. Developers can test, evaluate, and deploy these flows as endpoints. Prompt Flow supports integration with Azure OpenAI, LangChain, and Semantic Kernel, and includes telemetry for prompt performance and cost tracking.
@@ -115,7 +106,7 @@ Last updated: 2025-07-16
 </div>
 
 
-<details>
+<details markdown="1">
   <summary><strong>Data</strong></summary>
 
   > **Datasets** are foundational assets in machine learning workflows. In Azure Machine Learning, registered datasets are used across experiments, pipelines, and jobs to ensure consistency and reproducibility. These datasets can be versioned and stored in Azure Blob Storage or other supported data sources. Azure ML supports various data formats, including tabular data (e.g., CSV, Parquet), file-based data (e.g., images, text files), and URI-based references. By registering datasets, teams can track data lineage, manage access, and ensure that models are trained and evaluated on consistent data versions.
@@ -128,7 +119,7 @@ Last updated: 2025-07-16
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Jobs</strong></summary>
 
   > **Jobs** represent individual executions of scripts, components, or pipelines in Azure ML. Each job captures inputs, outputs, logs, metrics, and environment details. Jobs can be triggered manually, on a schedule, or as part of a pipeline. They provide full traceability and monitoring for ML experiments and production workflows.
@@ -141,7 +132,7 @@ Last updated: 2025-07-16
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Components</strong></summary>
 
   > **Components** are modular, reusable units of computation in Azure ML. They encapsulate specific tasks such as data preprocessing, model training, or evaluation. Defined using YAML, components support versioning and parameterization, and are the core building blocks of pipelines.
@@ -154,7 +145,7 @@ Last updated: 2025-07-16
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Pipelines</strong></summary>
 
   > **Pipelines** orchestrate multiple components into a complete machine learning workflow. They support parallelism, conditional logic, and reuse. Pipelines can be triggered via REST API, CLI, or SDK, and are ideal for automating ML workflows from data ingestion to deployment.
@@ -167,7 +158,7 @@ Last updated: 2025-07-16
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Environments</strong></summary>
 
   > **Environments** define the runtime configuration for jobs and components. They include Docker base images, Conda dependencies, and environment variables. Environments ensure consistency across development, training, and production stages.
@@ -180,7 +171,7 @@ Last updated: 2025-07-16
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Models</strong></summary>
 
   > **Models** are trained artifacts stored in the Azure ML workspace. They can be versioned, registered, and deployed to endpoints. Each model includes metadata, lineage, and evaluation metrics, supporting traceability and governance.
@@ -193,7 +184,7 @@ Last updated: 2025-07-16
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Endpoints</strong></summary>
 
   > **Endpoints** expose deployed models as REST APIs for real-time (online) or batch inference. They support authentication, virtual network (VNet) integration, and traffic splitting for A/B testing or gradual rollouts.
@@ -213,7 +204,7 @@ Read more about [Endpoints for inference in production](https://learn.microsoft.
 
 ## Manage
 
-<details>
+<details markdown="1">
   <summary><strong>Compute</strong></summary>
 
   > **Compute** resources are the backbone of Azure Machine Learning workloads. This section allows you to create, manage, and monitor compute instances and clusters used for development, training, and inference. It supports various compute types including personal VMs, scalable clusters, and attached external resources.
@@ -234,7 +225,7 @@ Read more about [Endpoints for inference in production](https://learn.microsoft.
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Monitoring</strong></summary>
 
   > **Monitoring** provides visibility into the performance and health of your ML assets. It includes logs, metrics, and telemetry for jobs, pipelines, and deployed endpoints. This helps ensure reliability, detect anomalies, and maintain model quality over time.
@@ -247,7 +238,7 @@ Read more about [Endpoints for inference in production](https://learn.microsoft.
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Data Labeling</strong></summary>
 
   > **Data Labeling** enables you to create and manage labeling projects for supervised learning. It supports image, text, and tabular data, and allows collaboration with human labelers or integration with labeling services.
@@ -260,7 +251,7 @@ Read more about [Endpoints for inference in production](https://learn.microsoft.
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Linked Services (Preview)</strong></summary>
 
   > **Linked Services** allow you to connect your Azure ML workspace to external data sources like Azure Data Lake, Blob Storage, or SQL databases. This simplifies data access and centralizes configuration for use in datasets and pipelines.
@@ -273,7 +264,7 @@ Read more about [Endpoints for inference in production](https://learn.microsoft.
 
 </details>
 
-<details>
+<details markdown="1">
   <summary><strong>Connections (Preview)</strong></summary>
 
   > **Connections** manage secure access to external systems and APIs. They store credentials and authentication methods, enabling secure and reusable access in jobs and pipelines.
@@ -285,10 +276,3 @@ Read more about [Endpoints for inference in production](https://learn.microsoft.
   5. Reference the connection in your components or pipelines.
 
 </details>
-
-<!-- START BADGE -->
-<div align="center">
-  <img src="https://img.shields.io/badge/Total%20views-1295-limegreen" alt="Total views">
-  <p>Refresh Date: 2026-04-06</p>
-</div>
-<!-- END BADGE -->
