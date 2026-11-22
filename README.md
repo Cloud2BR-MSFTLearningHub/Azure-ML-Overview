@@ -2,11 +2,11 @@
 
 > Topics:
 
-- [Azure Machine Learning - Overview](index.md)
-- Terraform [Demonstration: Deploying Azure Resources for a Data Platform (Microsoft Fabric)](learning-paths/fabric-infrastructure.md)
-- Terraform [Demonstration: Deploying Azure Resources for an ML Platform](learning-paths/azure-ml-infrastructure.md)
-- [Demonstration: How to integrate AI in Microsoft Fabric](learning-paths/fabric-ai.md)
-- [Demonstration: Creating a Machine Learning Model](learning-paths/create-model.md)
+- [Azure Machine Learning - Overview](https://cloud2br-msftlearninghub.github.io/Azure-ML-Overview/)
+- Terraform [Demonstration: Deploying Azure Resources for a Data Platform (Microsoft Fabric)](https://cloud2br-msftlearninghub.github.io/Azure-ML-Overview/learning-paths/fabric-infrastructure/)
+- Terraform [Demonstration: Deploying Azure Resources for an ML Platform](https://cloud2br-msftlearninghub.github.io/Azure-ML-Overview/learning-paths/azure-ml-infrastructure/)
+- [Demonstration: How to integrate AI in Microsoft Fabric](https://cloud2br-msftlearninghub.github.io/Azure-ML-Overview/learning-paths/fabric-ai/)
+- [Demonstration: Creating a Machine Learning Model](https://cloud2br-msftlearninghub.github.io/Azure-ML-Overview/learning-paths/create-model/)
 
 > Azure Machine Learning (PaaS) is a cloud-based platform from Microsoft designed to help `data scientists and machine learning engineers build, train, deploy, and manage machine learning models at scale`. It supports the `entire machine learning lifecycle, from data preparation and experimentation to deployment and monitoring.` It provides powerful tools for `both code-first and low-code users`, including Jupyter notebooks, drag-and-drop interfaces, and automated machine learning (AutoML). `Azure ML integrates seamlessly with other Azure services and supports popular frameworks like TensorFlow, PyTorch, and Scikit-learn.`
 
@@ -35,7 +35,7 @@
 
 <img src="https://github.com/user-attachments/assets/dcfd2631-ed20-473c-8174-eb88387f76b8" alt="Centered Image" style="border: 2px solid #4CAF50; border-radius: 5px; padding: 5px;"/>
 
-| Feature / Platform       | Azure Machine Learning                                  | [Microsoft Fabric](learning-paths/fabric-ai.md)                                         | Azure AI Foundry                                         |
+| Feature / Platform       | Azure Machine Learning                                  | [Microsoft Fabric](https://cloud2br-msftlearninghub.github.io/Azure-ML-Overview/learning-paths/fabric-ai/)                                         | Azure AI Foundry                                         |
 |--------------------------|----------------------------------------------------------|-----------------------------------------------------------|-----------------------------------------------------------|
 | **Purpose**              | End-to-end ML lifecycle management and MLOps             | Unified data analytics and business intelligence platform | Unified platform for building and deploying AI solutions  |
 | **Model Deployment**     | Supports real-time and batch deployment via AKS, ACI     | Limited ML deployment; integrates with Azure ML           | Deploys models as APIs or services within projects        |
