@@ -2,6 +2,12 @@
 
 > **Legacy example:** The registration and deployment steps and accompanying notebook use Azure Machine Learning SDK v1, whose support ended June 30, 2026. Existing v1 workflows can continue to run, but are unsupported and can break or be exposed to security risks. Do not use this sample as a current deployment guide. For new work, use [SDK v2 and the migration guide](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-migrate-from-v1?view=azureml-api-2), including its [endpoint migration guidance](https://learn.microsoft.com/en-us/azure/machine-learning/migrate-to-v2-deploy-endpoints?view=azureml-api-2).
 
+> **Model caveat:** The demonstration fits preprocessing before splitting the
+> data and saves only the estimator, not the fitted preprocessing. This leaks
+> information into evaluation and does not provide a complete inference
+> pipeline. Split first, fit preprocessing only on training data, and persist
+> and test the complete pipeline before adapting this example.
+
 Costa Rica
 
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/)

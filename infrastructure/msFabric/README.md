@@ -10,6 +10,15 @@ Last updated: 2025-07-16
 ------------------------------------------
 
 > This repository contains Terraform configurations for setting up Microsoft Fabric Capacity and an SQL Server with a database on a public network, which are basic resources to demo a data platform.
+
+> **Sample limitations:** The AzureRM backend in `src/remote-storage.tf` must
+> reference a storage account and container that already exist before
+> `terraform init`; resources created by this same configuration cannot
+> bootstrap its backend. The checked-in SQL password is a placeholder, not a
+> usable secret: provide a unique secret securely, protect Terraform state,
+> and restrict database networking. The code queries an Entra user and uses
+> Windows PowerShell for a provisioner; validate identity and platform
+> compatibility before deploying.
 > `Please note, it is important to follow infrastructure as code (IaC) practices to source control the infrastructure, not just the application objects.`
 > Here, you can find [additional Terraform templates for different Azure resources across different areas](https://github.com/MicrosoftCloudEssentials-LearningHub/AzureTerraformTemplates-v0.0.0). Feel free to explore and take a look!
 
@@ -62,7 +71,7 @@ Last updated: 2025-07-16
 
 ## Finding `admin_principal_id` Using Azure CLI
 
-> The `admin_principal_id` is typically the Object ID of a user, group, or service principal in Azure Active Directory (AAD). You can find this ID in the Azure portal or by using the Azure CLI.
+> The current capacity configuration derives an administrator from the signed-in identity and combines it with `fabric_capacity_admin_upns`; it does not use `admin_principal_id` as the capacity administrator. Review identity requirements and the code before use.
 
 Get the Object ID of list of Users:
 
@@ -72,11 +81,8 @@ az ad user list --query "[].{Name:displayName, ObjectId:id, Email:userPrincipalN
 
 <img width="550" alt="image" src="https://github.com/user-attachments/assets/c3f57b8c-025b-4784-9de6-d943311d9b04" />
 
-Here is an example value for `admin_principal_id` which is Object ID you retrieved.
-
-```hcl
-admin_principal_id = "12345678-1234-1234-1234-1234567890ab"
-```
+Set `fabric_capacity_admin_upns` to the intended administrator user principal
+names and verify the resulting plan and permissions.
 
 ## Configure Remote Storage for a Terraform deployment
 
@@ -107,7 +113,7 @@ graph TD;
 1. **Login to Azure**: This command logs you into your Azure account. It opens a browser window where you can enter your Azure credentials. Once logged in, you can manage your Azure resources from the command line.
 
     ```sh
-    cd ./Terraform/src/
+    cd ./infrastructure/msFabric/src/
     ```
 
     ```sh

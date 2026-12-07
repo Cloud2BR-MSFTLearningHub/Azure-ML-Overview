@@ -38,15 +38,20 @@
 | Feature / Platform       | Azure Machine Learning                                  | [Microsoft Fabric](https://cloud2br-msftlearninghub.github.io/Azure-ML-Overview/learning-paths/fabric-ai/)                                         | Azure AI Foundry                                         |
 |--------------------------|----------------------------------------------------------|-----------------------------------------------------------|-----------------------------------------------------------|
 | **Purpose**              | End-to-end ML lifecycle management and MLOps             | Unified data analytics and business intelligence platform | Unified platform for building and deploying AI solutions  |
-| **Model Deployment**     | Supports real-time and batch deployment via AKS, ACI     | Limited ML deployment; integrates with Azure ML           | Deploys models as APIs or services within projects        |
+| **Model Deployment**     | Managed online, Kubernetes online, and batch endpoints | Batch predictions with Fabric and integration options | Deploys supported models as APIs or services within projects |
 | **Compute Options**      | Compute instances, clusters, Kubernetes, attached compute| Uses OneLake and Spark compute for data processing        | Managed compute for model training and inference          |
 | **Notebook Support**     | Jupyter notebooks, VS Code integration                   | Notebooks in Data Science experience (powered by Spark)   | Code-first notebooks and SDK integration                  |
-| **AutoML**               | Built-in AutoML for classification, regression, etc.     | Not available directly                                    | Not primary focus, but supports model selection and tuning|
+| **AutoML**               | Built-in AutoML for classification, regression, etc.     | FLAML-based AutoML in notebooks | Model selection and tuning capabilities vary by experience |
 | **MLOps & Monitoring**   | Full MLOps support with versioning, CI/CD, monitoring    | Not a core feature                                        | Continuous monitoring and governance for AI apps          |
 | **Target Users**         | Data scientists, ML engineers                            | Data analysts, data scientists, data engineers, developers, business users, executives                           | AI developers, app builders, enterprise teams             |
 | **Integration**          | Azure DevOps, GitHub, MLflow                             | Power BI, Synapse, Azure Data Factory                     | GitHub, VS Code, LangChain, Semantic Kernel, Azure AI     |
 
 > Click here to read more about [Azure AI Foundry portal or Azure Machine Learning studio: Which experience should I choose? - Detailed feature comparison](https://learn.microsoft.com/en-us/ai/ai-studio-experiences-overview?toc=%2Fazure%2Fmachine-learning%2Ftoc.json&bc=%2Fazure%2Fmachine-learning%2Fbreadcrumb%2Ftoc.json&view=azureml-api-2#detailed-feature-comparison)
+
+> **Lifecycle:** Azure ML SDK v1 support ended June 30, 2026; CLI v1 support
+> ended September 30, 2025. The model-creation sample uses v1 for deployment
+> and is historical. For new work, use [SDK/CLI v2](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-migrate-from-v1?view=azureml-api-2).
+> Fabric supports [FLAML-based AutoML](https://learn.microsoft.com/en-us/fabric/data-science/automated-machine-learning-fabric).
 
 ## Workspace 
 

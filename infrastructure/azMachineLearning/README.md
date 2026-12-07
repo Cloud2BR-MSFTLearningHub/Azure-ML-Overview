@@ -9,9 +9,17 @@ Last updated: 2025-07-16
 
 ------------------------------------------
 
-> Terraform configurations for setting up an Azure Machine Learning workspace along with compute clusters and supportive resources to form the core of an ML platform.  
+> Terraform configurations for setting up an Azure Machine Learning workspace and supporting resources. This configuration does not create a compute cluster.
 > `Remember, managing your infrastructure through code (IaC) not only ensures consistency, but also offers version control, reproducibility, and collaboration benefits—essential for scalable ML operations.`
 > For additional Terraform templates covering various Azure services, check out [this repository](https://github.com/MicrosoftCloudEssentials-LearningHub/AzureTerraformTemplates-v0.0.0). Explore and borrow ideas as needed!
+
+> **Sample limitations:** Resource group, region and several resource names are
+> hard-coded in `src/main.tf`; corresponding values in `terraform.tfvars` do
+> not configure those resources. Globally unique names must be changed before
+> deployment. `src/optional/remote-storage.tf` is not a backend configuration
+> and references resources outside the root configuration. Configure an
+> existing, secured remote backend separately if needed; Terraform state can
+> contain sensitive values. Review costs and the plan before applying.
 
 > [!TIP]
 > **About Infrastructure via Terraform**: Terraform is a powerful IaC tool that enables you to define and provision your cloud resources through a high-level configuration language. This approach keeps not only your application objects under source control but also the infrastructure code, ensuring reproducible environments across development, testing, and production. Microsoft also offers additional IaC tools like Bicep and ARM templates, giving you flexibility in how you manage your Azure resources.
@@ -51,11 +59,11 @@ Last updated: 2025-07-16
 │   └── outputs.tf
 ```
 
-- **main.tf** *(Main Terraform configuration file)*: Contains the core infrastructure code that provisions your Azure Machine Learning workspace, compute clusters, and other related services.
+- **main.tf** *(Main Terraform configuration file)*: Provisions the Azure Machine Learning workspace and supporting resources.
 - **variables.tf** *(Variable definitions)*: Defines variables to parameterize your configurations. This includes settings for workspace names, compute configurations, and other environment-specific parameters.
 - **provider.tf** *(Provider configurations)*: Specifies the necessary settings for the Azure provider so Terraform can authenticate and manage your Azure resources.
 - **terraform.tfvars** *(Variable values)*: Holds the actual values for the variables defined in `variables.tf`. Adjust these values according to the environment you’re targeting (development, staging, production).
-- **remote-storage.tf** *(Remote state storage configuration)*: Configures a remote backend (such as Azure Blob Storage) for storing Terraform’s state file securely, ensuring reliable collaboration.
+- **optional/remote-storage.tf**: An illustrative resource fragment, not a configured Terraform backend.
 - **outputs.tf** *(Output values)*: Defines outputs to display resource endpoints, IDs, and other key details after a successful deployment.
 
 ## Configuring Access with Azure CLI
@@ -68,11 +76,8 @@ To list available service principals, run:
 az ad sp list --query "[].{Name:displayName, AppId:appId, ObjectId:id}" --output table
 ```
 
-Below is an example showing how you would reference the service principal (whose Object ID you’ve retrieved) in your Terraform configuration:
-
-```hcl
-ml_service_principal_id = "12345678-1234-1234-1234-1234567890ab"
-```
+Use a suitably authorized identity for the AzureRM provider. The checked-in
+configuration does not define an `ml_service_principal_id` variable.
 
 ## Configure Remote Storage for Terraform Deployment
 
@@ -83,8 +88,10 @@ ml_service_principal_id = "12345678-1234-1234-1234-1234567890ab"
     - Note down the storage account name and access key.
 2. **Create a Storage Container**:  
     - Within your storage account, create a container dedicated to holding your Terraform state file.
-3. **Configure Terraform Backend**:  
-    - In the `remote-storage.tf` file (located in the `src` folder), include the backend configuration to connect to your Azure Blob Storage container.
+3. **Configure Terraform Backend**:
+    - Add an AzureRM backend configuration referencing the existing container
+      before `terraform init`. Prefer Microsoft Entra authentication and
+      restrict access; see the [AzureRM backend documentation](https://developer.hashicorp.com/terraform/language/backend/azurerm).
 
 ## How to Execute the Deployment
 
@@ -98,8 +105,8 @@ graph TD;
 ```
 
 > [!IMPORTANT]
-> Before executing, update `terraform.tfvars` with your personalized configuration values. This repository provisions an Azure Machine Learning workspace, compute clusters,
-> and essential support resources for running ML experiments. A video walk-through is available that clearly explains the deployment steps.  <br/>
+> Before executing, review the hard-coded values in `main.tf` and update `terraform.tfvars` as needed. This example provisions a workspace
+> and supporting resources, not a compute cluster. A video walk-through illustrates an earlier deployment.  <br/>
 > *Note: Once your ML experiments are complete, remember to scale down compute clusters or delete the resource group to control costs.*
 
 1. **Login to Azure**: Navigate to your Terraform directory and log in to your Azure account. This command opens a browser window for authentication.

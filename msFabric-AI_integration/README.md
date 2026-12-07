@@ -1,5 +1,14 @@
 # Demonstration: How to integrate AI in Microsoft Fabric
 
+> **Historical demo:** The notebook and examples use older LangChain,
+> SynapseML and Azure OpenAI APIs and have not been verified against current
+> Fabric runtimes. Check runtime compatibility, model availability, cost and
+> authentication before use. For current options, see
+> [Fabric library management](https://learn.microsoft.com/en-us/fabric/data-engineering/environment-manage-library)
+> and [Azure OpenAI in Fabric](https://learn.microsoft.com/en-us/fabric/data-science/ai-services/how-to-use-openai-python-sdk).
+> Do not place API keys in notebook source or output; use an approved secret
+> store or supported identity-based authentication.
+
 Costa Rica
 
 [![GitHub](https://img.shields.io/badge/--181717?logo=github&logoColor=ffffff)](https://github.com/)
@@ -89,8 +98,10 @@ Tools in practice:
    - Open your web browser and navigate to the Microsoft Fabric portal.
    - Sign in with your Azure credentials.
 2. **Select Your Workspace**: From the Microsoft Fabric home page, select the workspace where you want to configure SynapseML.
-3. **Create a New Cluster**:
-   - Within the **Data Science** component, you should find options to create a new cluster.
+3. **Configure the Spark environment**:
+   - Use a Fabric notebook and an appropriate workspace Spark runtime or Fabric
+     environment. The following screenshots illustrate an older cluster setup
+     and are not current Fabric instructions.
 
        <img width="182" alt="image" src="https://github.com/user-attachments/assets/1763b8a0-e3ff-4ae7-adc9-413f0eb454f3">
 
@@ -130,7 +141,7 @@ Tools in practice:
           - langchain==0.3.4
           - langchain_community==0.3.4
           - openai==1.53.0
-          - langchain.openai==0.2.4
+          - langchain-openai==0.2.4
     ```
 
 ### Configure Azure OpenAI Service
